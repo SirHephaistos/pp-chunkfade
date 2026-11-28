@@ -57,7 +57,7 @@ dependencies {
 
     modImplementation "maven.modrinth:sodium:${sodium_version}-fabric"
     modImplementation "maven.modrinth:iris:${iris_version}-fabric"
-    modImplementation "maven.modrinth:distanthorizons:${dh_version}"
+    modImplementation files(rootProject.file("libs/DistantHorizons-pp-40b193a5.jar"))
     modImplementation "com.terraformersmc:modmenu:${modmenu_version}"
 
     implementation "com.moandjiezana.toml:toml4j:${toml4j_version}"

@@ -34,7 +34,7 @@ public class Config {
 
 	public static final boolean DEFAULT_MOD_ENABLED = true;
 	public static final boolean DEFAULT_SHOW_MOD_TAB_IN_SETTINGS = true;
-	public static final boolean DEFAULT_UPDATE_NOTIFIER_ENABLED = true;
+	public static final boolean DEFAULT_UPDATE_NOTIFIER_ENABLED = false;
 	public static final boolean DEFAULT_FADE_ENABLED = true;
 	public static final boolean DEFAULT_FADE_PATCH_SHADERS = true;
 	public static final double DEFAULT_FADE_TIME = 0.75;

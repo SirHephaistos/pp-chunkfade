@@ -11,8 +11,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.seibel.distanthorizons.api.enums.config.EDhApiMcRenderingFadeMode;
 import com.seibel.distanthorizons.api.methods.events.sharedParameterObjects.DhApiRenderParam;
 import com.seibel.distanthorizons.common.render.openGl.glObject.shader.GlShaderProgram;
-import com.seibel.distanthorizons.common.render.openGl.terrain.GlDhTerrainShaderProgram_fabric;
-import com.seibel.distanthorizons.core.dataObjects.render.bufferBuilding.LodBufferContainer;
+import com.seibel.distanthorizons.common.render.openGl.terrain.GlDhTerrainShaderProgram;
+import com.seibel.distanthorizons.api.interfaces.render.renderDef.objects.IDhApiTerrainBufferContainer;
 import com.seibel.distanthorizons.core.util.RenderUtil;
 import net.minecraft.world.phys.Vec3;
 import org.lwjgl.opengl.GL13;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value = GlDhTerrainShaderProgram_fabric.class, remap = false)
+@Mixin(value = GlDhTerrainShaderProgram.class, remap = false)
 public abstract class GlDhTerrainShaderProgramMixin_fabric extends GlShaderProgram implements DhRenderProgramExt {
 	@Shadow
 	public int uClipDistance;
@@ -89,12 +89,12 @@ public abstract class GlDhTerrainShaderProgramMixin_fabric extends GlShaderProgr
 	}
 
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lcom/seibel/distanthorizons/coreapi/DependencyInjection/ApiEventInjector;fireAllEvents(Ljava/lang/Class;Ljava/lang/Object;)Z", ordinal = 1))
-	private void modifyRender(CallbackInfo ci, @Local(name = "bufferContainer") LodBufferContainer bufferContainer) {
+	private void modifyRender(CallbackInfo ci, @Local IDhApiTerrainBufferContainer bufferContainer) {
 		if (!Config.isModEnabled || !CompatibilityHook.isDHRenderingEnabled())
 			return;
 
-		((LodBufferContainerExt) bufferContainer)
-			.bind(this);
+		if (bufferContainer instanceof LodBufferContainerExt ext)
+			ext.bind(this);
 	}
 
 	@Inject(method = "fillUniformData", at = @At(value = "TAIL"))

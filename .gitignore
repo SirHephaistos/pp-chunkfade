@@ -40,3 +40,6 @@ replay_*.log
 *.jfr
 
 deps/
+
+# local DH fork jar (built from SirHephaistos/distant-horizons-pp), not committed
+libs/
