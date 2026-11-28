@@ -172,9 +172,11 @@ public class GlShaderProgramMixin {
 			"uniform sampler2D cfi_fadeTex;"
 		);
 
-		injector.insertAfterStr(
-			"occlusion = ",
-			"occlusion *= texture(cfi_fadeTex, TexCoord).a;"
+		// DH 3.3 ao.frag: varying is texCoord; apply the fade right before the final write (not in the out-of-range branch)
+		injector.replace(
+			"fragColor = vec4(vec3(1.0 - occlusion), 1.0);",
+			"occlusion *= texture(cfi_fadeTex, texCoord).a;",
+			"fragColor = vec4(vec3(1.0 - occlusion), 1.0);"
 		);
 
 		return injector;
@@ -200,7 +202,7 @@ public class GlShaderProgramMixin {
 			"main",
 			"fragColor.rgb = vec3(0.0);",
 			"fragColor.a = 1.0 - fragColor.a;",
-			"fragColor.a *= texture(cfi_fadeTex, TexCoord).a;"
+			"fragColor.a *= texture(cfi_fadeTex, texCoord).a;"
 		);
 
 		return injector;
