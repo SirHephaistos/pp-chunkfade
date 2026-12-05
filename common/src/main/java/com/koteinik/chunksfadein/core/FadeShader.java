@@ -549,6 +549,13 @@ public class FadeShader {
 			newLine("if ({in}cfi_FadeFactor < 1.0) {");
 
 		calculateFade("float fade = ");
+		if (addIf) {
+			// pp.3: screen-door reveal instead of mixing toward the LOD-less sky texture (blue hole);
+			// DH LOD stays unmasked underneath until the fade completes. Only inside the fading branch.
+			newLine("if (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) >= fade) discard;");
+			newLine("}");
+			return this;
+		}
 		if (fadeMixType == FadeMixType.OKLAB)
 			newLine("%s = _cfi_mix_srgb_in_oklab(%s, %s, fade);"
 				.formatted(color, fadeColor, color));

@@ -17,7 +17,7 @@ import java.util.Map;
 import static com.koteinik.chunksfadein.gui.SettingsScreen.*;
 
 public class Config {
-	private static final int CONFIG_VERSION = 5;
+	private static final int CONFIG_VERSION = 6;
 
 	public static final double MIN_FADE_TIME = 0.01;
 	public static final double MAX_FADE_TIME = 10;
@@ -37,9 +37,9 @@ public class Config {
 	public static final boolean DEFAULT_UPDATE_NOTIFIER_ENABLED = false;
 	public static final boolean DEFAULT_FADE_ENABLED = true;
 	public static final boolean DEFAULT_FADE_PATCH_SHADERS = true;
-	public static final double DEFAULT_FADE_TIME = 0.75;
+	public static final double DEFAULT_FADE_TIME = 0.25;
 	public static final FadeType DEFAULT_FADE_TYPE = FadeType.FULL;
-	public static final FadeCurve DEFAULT_FADE_CURVE = FadeCurve.QUINTIC;
+	public static final FadeCurve DEFAULT_FADE_CURVE = FadeCurve.LINEAR;
 	public static final FadeMixType DEFAULT_FADE_MIX_TYPE = FadeMixType.LINEAR;
 	public static final FogOverrideMode DEFAULT_FOG_OVERRIDE = FogOverrideMode.CYLINDRICAL;
 	public static final boolean DEFAULT_FADE_NEAR_PLAYER = true;
@@ -335,6 +335,11 @@ public class Config {
 		if (configVersion < 5)
 			if (getEnum(FADE_TYPE_KEY) != FadeType.FULL)
 				setEnum(FADE_CURVE_KEY, FadeCurve.LINEAR);
+
+		if (configVersion < 6) {
+			setDouble(FADE_TIME_KEY, DEFAULT_FADE_TIME);
+			setEnum(FADE_CURVE_KEY, DEFAULT_FADE_CURVE);
+		}
 
 		setInteger(CONFIG_VERSION_KEY, CONFIG_VERSION);
 		save();
